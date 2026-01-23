@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Login from './login';
+import Login from './Login';
 import ProductGallery from './ProductGallery';
 
 function App() {
@@ -10,12 +10,13 @@ function App() {
       {!token ? (
         <Login setToken={setToken} />
       ) : (
-        <ProductGallery token={token} />
+        <ProductGallery token={token} />   // 👈 AQUÍ
       )}
     </div>
   );
 }
 
 export default App;
+
 
 

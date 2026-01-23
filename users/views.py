@@ -33,24 +33,3 @@ class RegisterView(APIView):
         )
 
 
-class LoginView(APIView):
-    def post(self, request):
-        username = request.data.get('username')
-        password = request.data.get('password')
-
-        user = authenticate(
-            username=username,
-            password=password
-        )
-
-        if user is not None:
-            return Response(
-                {'message': 'Login exitoso'},
-                status=status.HTTP_200_OK
-            )
-
-        return Response(
-            {'error': 'Credenciales inválidas'},
-            status=status.HTTP_400_BAD_REQUEST
-        )
-
